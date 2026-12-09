@@ -1,0 +1,53 @@
+{
+  "features": [
+    "TP2",
+    "TP3",
+    "H1",
+    "DV_pressure",
+    "Reservoirs",
+    "Oil_temperature",
+    "Motor_current",
+    "TP2_rolling_mean_6",
+    "TP2_rolling_std_6",
+    "TP3_rolling_mean_6",
+    "TP3_rolling_std_6",
+    "H1_rolling_mean_6",
+    "H1_rolling_std_6",
+    "DV_pressure_rolling_mean_6",
+    "DV_pressure_rolling_std_6",
+    "Reservoirs_rolling_mean_6",
+    "Reservoirs_rolling_std_6",
+    "Oil_temperature_rolling_mean_6",
+    "Oil_temperature_rolling_std_6",
+    "Motor_current_rolling_mean_6",
+    "Motor_current_rolling_std_6",
+    "TP2_rate_of_change",
+    "TP3_rate_of_change",
+    "H1_rate_of_change",
+    "DV_pressure_rate_of_change",
+    "Reservoirs_rate_of_change",
+    "Oil_temperature_rate_of_change",
+    "Motor_current_rate_of_change"
+  ],
+  "sensors": [
+    "TP2",
+    "TP3",
+    "H1",
+    "DV_pressure",
+    "Reservoirs",
+    "Oil_temperature",
+    "Motor_current"
+  ],
+  "window": 6,
+  "segment_gap_seconds": 60,
+  "threshold": 1.0650943517684937,
+  "threshold_rule": "P99 of validation reconstruction error (Feb 2020)",
+  "layers_relu": [
+    true,
+    true,
+    false,
+    true,
+    true,
+    false
+  ]
+}

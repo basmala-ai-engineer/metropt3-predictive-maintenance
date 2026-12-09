@@ -1,0 +1,1300 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Anomector | Industrial Intelligence</title>
+
+<style>
+:root{
+--bg:#21191D;
+--side:#4A102A;
+--panel:#301F28;
+--panel2:#38232D;
+--line:#593B49;
+--text:#F3E9E5;
+--muted:#B8A3AA;
+--cyan:#C58B83;
+--teal:#54C7A0;
+--red:#FF6673;
+--amber:#E9B56F;
+--rose:#A65D72;
+--wine:#762B47;
+}
+
+*{box-sizing:border-box}
+body{
+margin:0;
+background:var(--bg);
+color:var(--text);
+font:13px Inter,"Segoe UI",sans-serif
+}
+button,input,select{font:inherit}
+
+.app{
+min-height:100vh;
+display:grid;
+grid-template-columns:236px 1fr
+}
+
+.sidebar{
+height:100vh;
+position:sticky;
+top:0;
+background:var(--side);
+border-right:1px solid var(--line);
+padding:22px 15px;
+display:flex;
+flex-direction:column;
+z-index:5
+}
+
+.brand{
+display:flex;
+align-items:center;
+gap:11px;
+padding:0 8px 30px
+}
+.brand svg{width:43px;height:43px}
+.brand-name{font-size:15px;font-weight:850;letter-spacing:.3px}
+.brand-sub{
+font-size:9px;
+color:#D0AEB6;
+letter-spacing:1.5px;
+margin-top:4px
+}
+
+.nav-label{
+font-size:9px;
+letter-spacing:1.6px;
+color:#C18B9C;
+padding:7px 11px 10px
+}
+.nav{display:grid;gap:5px}
+.nav button{
+border:0;
+background:transparent;
+color:#E0C9D0;
+text-align:left;
+padding:12px 11px;
+border-radius:9px;
+display:flex;
+gap:12px;
+align-items:center;
+cursor:pointer;
+font-weight:650;
+font-size:12px
+}
+.nav button:hover,.nav button.active{
+background:#762B47;
+color:#FFF4F0
+}
+.nav button.active{
+box-shadow:inset 3px 0 #D9A69D
+}
+.nav-icon{
+width:20px;
+text-align:center;
+font-size:16px;
+color:#D9A69D
+}
+
+.side-foot{
+margin-top:auto;
+border:1px solid #79465A;
+border-radius:11px;
+padding:13px;
+background:#351D29
+}
+.side-foot small{
+color:#C6AAB3;
+font-size:9px;
+letter-spacing:1px
+}
+.side-foot div{
+margin-top:8px;
+font-weight:700;
+font-size:11px;
+color:#54C7A0
+}
+.pulse{
+display:inline-block;
+width:7px;
+height:7px;
+border-radius:50%;
+background:var(--teal);
+box-shadow:0 0 10px #54C7A088;
+margin-right:7px
+}
+
+.main{min-width:0}
+.topbar{
+height:67px;
+position:sticky;
+top:0;
+z-index:4;
+background:#291C22ED;
+backdrop-filter:blur(12px);
+border-bottom:1px solid var(--line);
+display:flex;
+align-items:center;
+justify-content:space-between;
+padding:0 29px
+}
+.crumb{color:var(--muted);font-size:11px}
+.crumb b{color:var(--text)}
+.top-right{display:flex;align-items:center;gap:12px}
+.topic{
+max-width:330px;
+overflow:hidden;
+text-overflow:ellipsis;
+white-space:nowrap;
+background:#38232D;
+border:1px solid var(--line);
+padding:8px 10px;
+border-radius:7px;
+color:#D9B8BF;
+font:10px monospace
+}
+.avatar{
+width:32px;
+height:32px;
+border-radius:9px;
+background:#762B47;
+color:#F3DAD5;
+display:grid;
+place-items:center;
+font-weight:800
+}
+
+.content{
+padding:27px 30px 42px;
+max-width:1700px;
+margin:auto
+}
+.page{display:none;animation:fade .2s ease}
+.page.active{display:block}
+@keyframes fade{
+from{opacity:.4;transform:translateY(4px)}
+to{opacity:1;transform:none}
+}
+
+.heading{
+display:flex;
+justify-content:space-between;
+align-items:flex-end;
+gap:16px;
+margin-bottom:21px
+}
+.eyebrow{
+font-size:9px;
+color:var(--cyan);
+font-weight:850;
+letter-spacing:1.8px
+}
+h1{
+font-size:25px;
+letter-spacing:-.7px;
+margin:7px 0 5px
+}
+.desc{
+color:var(--muted);
+font-size:12px;
+margin:0;
+line-height:1.6
+}
+.live{
+padding:9px 12px;
+border:1px solid #397D68;
+background:#19372F;
+border-radius:8px;
+color:#8CE0BD;
+font-size:10px;
+font-weight:850;
+letter-spacing:.7px;
+white-space:nowrap
+}
+
+.kpis{
+display:grid;
+grid-template-columns:repeat(5,minmax(0,1fr));
+gap:12px;
+margin-bottom:15px
+}
+.card,.panel{
+background:linear-gradient(145deg,var(--panel),#291B23);
+border:1px solid var(--line);
+border-radius:14px;
+box-shadow:0 12px 30px #0003
+}
+.card{
+padding:16px 17px;
+min-height:108px;
+position:relative;
+overflow:hidden
+}
+.card:after{
+content:"";
+position:absolute;
+right:-28px;
+top:-36px;
+width:76px;
+height:76px;
+border-radius:50%;
+background:#C58B8310
+}
+.card-top{
+display:flex;
+justify-content:space-between;
+align-items:center;
+color:var(--muted);
+font-size:10px
+}
+.card-icon{
+width:27px;
+height:27px;
+border-radius:8px;
+background:#4A2939;
+color:var(--cyan);
+display:grid;
+place-items:center
+}
+.value{
+font-size:25px;
+font-weight:800;
+letter-spacing:-.6px;
+margin-top:12px;
+font-variant-numeric:tabular-nums
+}
+.foot{
+font-size:9px;
+color:#A58D97;
+margin-top:4px
+}
+
+.panel{
+padding:18px 19px;
+margin-bottom:15px;
+min-width:0
+}
+.panel-head{
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:12px;
+margin-bottom:14px
+}
+.panel-title{
+font-size:11px;
+font-weight:850;
+letter-spacing:.8px;
+text-transform:uppercase
+}
+.panel-sub{
+font-size:10px;
+color:var(--muted);
+margin-top:4px
+}
+.tag{
+font-size:9px;
+color:#D9B8BF;
+border:1px solid var(--line);
+background:#3A2530;
+padding:6px 8px;
+border-radius:6px;
+white-space:nowrap
+}
+
+.grid-main{
+display:grid;
+grid-template-columns:1.15fr .85fr;
+gap:15px
+}
+.grid2{
+display:grid;
+grid-template-columns:repeat(2,minmax(0,1fr));
+gap:15px
+}
+.grid3{
+display:grid;
+grid-template-columns:repeat(3,minmax(0,1fr));
+gap:12px
+}
+
+.hero-panel{min-height:276px}
+.hero-visuals{
+display:grid;
+grid-template-columns:1fr 1fr;
+align-items:center;
+gap:5px;
+min-height:190px
+}
+.gauge-wrap,.donut-wrap{
+display:flex;
+align-items:center;
+justify-content:center;
+flex-direction:column;
+min-width:0
+}
+.gauge{
+width:100%;
+max-width:255px;
+height:155px;
+overflow:visible
+}
+.gauge-number{
+font-size:27px;
+font-weight:800;
+fill:var(--text)
+}
+.gauge-label{
+font-size:9px;
+fill:var(--muted);
+letter-spacing:1.2px
+}
+.gauge-caption{
+font-size:10px;
+color:var(--muted);
+margin-top:-1px
+}
+.donut{
+width:150px;
+height:150px;
+position:relative
+}
+.donut svg{
+width:100%;
+height:100%;
+transform:rotate(-90deg)
+}
+.donut-center{
+position:absolute;
+inset:0;
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center
+}
+.donut-center strong{font-size:24px}
+.donut-center span{
+font-size:9px;
+color:var(--muted);
+letter-spacing:1px
+}
+.legend{
+display:flex;
+gap:13px;
+justify-content:center;
+flex-wrap:wrap;
+margin-top:8px;
+font-size:9px;
+color:var(--muted)
+}
+.legend i{
+display:inline-block;
+width:7px;
+height:7px;
+border-radius:2px;
+margin-right:5px
+}
+
+canvas{
+width:100%;
+height:230px;
+display:block
+}
+canvas.short{height:190px}
+
+.feature{
+display:grid;
+grid-template-columns:minmax(100px,160px) 1fr 38px;
+gap:10px;
+align-items:center;
+font-size:10px;
+margin:12px 0;
+color:#E5D4D8
+}
+.feature .name{
+overflow:hidden;
+text-overflow:ellipsis;
+white-space:nowrap
+}
+.bar{
+height:6px;
+background:#593B49;
+border-radius:8px;
+overflow:hidden
+}
+.bar>div{
+height:100%;
+background:linear-gradient(90deg,#C58B83,var(--red));
+border-radius:8px
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+font-size:10px
+}
+th,td{
+text-align:left;
+padding:11px 8px;
+border-bottom:1px solid var(--line)
+}
+th{
+color:var(--muted);
+font-size:9px;
+letter-spacing:.5px;
+text-transform:uppercase
+}
+td{color:#E5D4D8}
+.empty{
+font-size:11px;
+color:var(--muted);
+padding:12px 0
+}
+
+.badge{
+display:inline-flex;
+padding:6px 9px;
+border-radius:6px;
+font-size:10px;
+font-weight:850;
+color:#E5D4D8;
+background:#593B49
+}
+.badge.ok{
+color:#8CE0BD;
+background:#193D32
+}
+.badge.bad{
+color:#FF9AA2;
+background:#542B35
+}
+.badge.warn{
+color:#FFD18C;
+background:#4B3928
+}
+
+select{
+padding:8px 10px;
+color:var(--text);
+background:#301F28;
+border:1px solid var(--line);
+border-radius:7px;
+outline:none
+}
+
+.chatbox{
+height:min(620px,calc(100vh - 220px));
+min-height:390px;
+display:flex;
+flex-direction:column;
+overflow:hidden
+}
+.chat-head{
+padding:16px;
+border-bottom:1px solid var(--line);
+display:flex;
+gap:10px;
+align-items:center
+}
+.chat-mark{
+width:34px;
+height:34px;
+border-radius:10px;
+background:#4A2939;
+color:#D9A69D;
+display:grid;
+place-items:center;
+font-size:17px
+}
+.chat-title{font-size:11px;font-weight:850}
+.chat-caption{
+font-size:9px;
+color:var(--muted);
+margin-top:3px
+}
+.messages{
+flex:1;
+overflow:auto;
+padding:17px;
+display:flex;
+flex-direction:column;
+gap:10px
+}
+.msg{
+max-width:78%;
+padding:11px 13px;
+border-radius:11px;
+font-size:11px;
+line-height:1.6;
+white-space:pre-wrap
+}
+.msg.bot{
+align-self:flex-start;
+background:#402A35;
+border:1px solid #634252;
+border-top-left-radius:4px
+}
+.msg.me{
+align-self:flex-end;
+background:linear-gradient(135deg,#762B47,#A65D72);
+color:white;
+border-top-right-radius:4px
+}
+.chat-form{
+display:flex;
+gap:8px;
+padding:13px;
+border-top:1px solid var(--line)
+}
+.chat-form input{
+flex:1;
+min-width:0;
+padding:11px;
+color:var(--text);
+background:#241820;
+border:1px solid var(--line);
+border-radius:8px;
+outline:none
+}
+.chat-form button{
+border:0;
+border-radius:8px;
+padding:0 17px;
+background:linear-gradient(135deg,#C58B83,#A65D72);
+font-weight:850;
+color:#281820;
+cursor:pointer
+}
+.chat-form button:hover{filter:brightness(1.12)}
+
+.info-row{
+display:flex;
+justify-content:space-between;
+gap:15px;
+padding:13px 0;
+border-bottom:1px solid var(--line);
+font-size:11px
+}
+.info-row span:first-child{color:var(--muted)}
+.info-row strong{
+text-align:right;
+font-weight:650;
+overflow-wrap:anywhere
+}
+
+@media(max-width:1200px){
+.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:900px){
+.app{grid-template-columns:70px 1fr}
+.sidebar{padding:20px 9px}
+.brand{justify-content:center;padding:0 0 25px}
+.brand-copy,.nav-label,.nav button span:not(.nav-icon),.side-foot{display:none}
+.nav button{justify-content:center;padding:12px 5px}
+.content{padding:22px 17px}
+.grid-main{grid-template-columns:1fr}
+.grid2{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+.app{grid-template-columns:1fr}
+.sidebar{
+position:relative;
+height:auto;
+padding:10px 14px;
+border-right:0;
+border-bottom:1px solid var(--line)
+}
+.brand{justify-content:flex-start;padding:0}
+.brand-copy{display:block}
+.nav,.nav-label,.side-foot{display:none}
+.topbar{height:55px;padding:0 14px}
+.topic,.avatar{display:none}
+.content{padding:18px 12px}
+.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+.heading{align-items:flex-start;flex-direction:column}
+h1{font-size:22px}
+.panel{padding:14px}
+.grid3{grid-template-columns:1fr}
+.hero-visuals{gap:0}
+.donut{width:125px;height:125px}
+.gauge{max-width:210px}
+}
+</style>
+</head>
+
+<body>
+<div class="app">
+
+<aside class="sidebar">
+<div class="brand">
+<svg viewBox="0 0 48 48" fill="none" aria-label="Radar Signal">
+<circle cx="24" cy="24" r="19" stroke="#C58B83" stroke-width="2"/>
+<circle cx="24" cy="24" r="12" stroke="#A65D72" stroke-width="1.5"/>
+<circle cx="24" cy="24" r="5" stroke="#C58B83"/>
+<path d="M24 24 37.5 10.5" stroke="#C58B83" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="35" cy="15" r="3.5" fill="#FF6673"/>
+<circle cx="35" cy="15" r="6" stroke="#FF6673" opacity=".45"/>
+<circle cx="24" cy="24" r="2.5" fill="#C58B83"/>
+</svg>
+<div class="brand-copy">
+<div class="brand-name">THE ANOMECTOR</div>
+<div class="brand-sub">INDUSTRIAL INTELLIGENCE</div>
+</div>
+</div>
+
+<div class="nav-label">WORKSPACE</div>
+<nav class="nav">
+<button class="active" data-page="overview"><span class="nav-icon">⌂</span><span>Overview</span></button>
+<button data-page="analytics"><span class="nav-icon">⌁</span><span>Live Analytics</span></button>
+<button data-page="features"><span class="nav-icon">◈</span><span>Feature Analysis</span></button>
+<button data-page="anomalies"><span class="nav-icon">⚑</span><span>Anomaly Events</span></button>
+<button data-page="assistant"><span class="nav-icon">✧</span><span>AI Assistant</span></button>
+<button data-page="system"><span class="nav-icon">⚙</span><span>System Information</span></button>
+</nav>
+
+<div class="side-foot">
+<small>MONITORING SERVICE</small>
+<div><span class="pulse"></span>API connection active</div>
+</div>
+</aside>
+
+<main class="main">
+<header class="topbar">
+<div class="crumb">WORKSPACE　/　<b id="crumbTitle">Overview</b></div>
+<div class="top-right">
+<div class="topic" id="topic">MQTT topic unavailable</div>
+<div class="avatar">A</div>
+</div>
+</header>
+
+<div class="content">
+
+<section class="page active" id="page-overview">
+<div class="heading">
+<div>
+<div class="eyebrow">INDUSTRIAL MONITORING PLATFORM</div>
+<h1>System Overview</h1>
+<p class="desc">A real-time view of compressor behavior, model activity and detected anomalies.</p>
+</div>
+<div class="live"><span class="pulse"></span>LIVE MONITORING</div>
+</div>
+
+<div class="kpis">
+<div class="card">
+<div class="card-top">System status <span class="card-icon">◉</span></div>
+<div class="value"><span id="status" class="badge">Connecting</span></div>
+<div class="foot">Current detector decision</div>
+</div>
+<div class="card">
+<div class="card-top">Scored readings <span class="card-icon">⌁</span></div>
+<div class="value" id="scored">0</div>
+<div class="foot">Processed by the autoencoder</div>
+</div>
+<div class="card">
+<div class="card-top">Latest error <span class="card-icon">⌁</span></div>
+<div class="value" id="lastErr">–</div>
+<div class="foot">Reconstruction error</div>
+</div>
+<div class="card">
+<div class="card-top">Anomaly rate <span class="card-icon">↗</span></div>
+<div class="value" id="rate">–</div>
+<div class="foot">Of scored readings</div>
+</div>
+<div class="card">
+<div class="card-top">Detection threshold <span class="card-icon">⌖</span></div>
+<div class="value" id="thr">–</div>
+<div class="foot">Configured decision boundary</div>
+</div>
+</div>
+
+<div class="grid-main">
+<div class="panel hero-panel">
+<div class="panel-head">
+<div>
+<div class="panel-title">Model deviation monitor</div>
+<div class="panel-sub">Latest reconstruction error against configured threshold</div>
+</div>
+<span class="tag">LIVE MODEL OUTPUT</span>
+</div>
+
+<div class="hero-visuals">
+<div class="gauge-wrap">
+<svg class="gauge" viewBox="0 0 240 155" role="img" aria-label="Reconstruction error gauge">
+<path d="M25 130 A95 95 0 0 1 215 130" fill="none" stroke="#593B49" stroke-width="15" stroke-linecap="round"/>
+<path id="gaugeArc" d="M25 130 A95 95 0 0 1 215 130" fill="none" stroke="#54C7A0" stroke-width="15" stroke-linecap="round" stroke-dasharray="0 299"/>
+<text id="gaugeValue" x="120" y="105" text-anchor="middle" class="gauge-number">–</text>
+<text x="120" y="124" text-anchor="middle" class="gauge-label">RECONSTRUCTION ERROR</text>
+<text x="25" y="148" fill="#B8A3AA" font-size="9">0</text>
+<text x="215" y="148" text-anchor="end" fill="#B8A3AA" font-size="9">THRESHOLD</text>
+</svg>
+<div class="gauge-caption" id="gaugeCaption">Waiting for model output</div>
+</div>
+
+<div class="donut-wrap">
+<div class="donut">
+<svg viewBox="0 0 120 120">
+<circle cx="60" cy="60" r="45" fill="none" stroke="#593B49" stroke-width="13"/>
+<circle id="donutNormal" cx="60" cy="60" r="45" fill="none" stroke="#54C7A0" stroke-width="13" stroke-dasharray="282.74" stroke-dashoffset="0"/>
+<circle id="donutAnomaly" cx="60" cy="60" r="45" fill="none" stroke="#FF6673" stroke-width="13" stroke-dasharray="0 282.74" stroke-dashoffset="0"/>
+</svg>
+<div class="donut-center">
+<strong id="donutPercent">–</strong>
+<span>ANOMALIES</span>
+</div>
+</div>
+<div class="legend">
+<span><i style="background:#54C7A0"></i>Normal</span>
+<span><i style="background:#FF6673"></i>Anomaly</span>
+</div>
+</div>
+</div>
+</div>
+
+<div class="panel">
+<div class="panel-head">
+<div>
+<div class="panel-title">Live system snapshot</div>
+<div class="panel-sub">Key signals from the latest scored reading</div>
+</div>
+<span class="tag">LATEST READING</span>
+</div>
+<div id="overviewFeatures" class="empty">Waiting for scored readings.</div>
+<div id="quickState" class="info-row"><span>Detector state</span><strong>Waiting for data</strong></div>
+</div>
+</div>
+
+<div class="grid2">
+<div class="panel">
+<div class="panel-head">
+<div>
+<div class="panel-title">Reconstruction error trend</div>
+<div class="panel-sub">Recent model deviation over time</div>
+</div>
+<span class="tag">ERROR TREND</span>
+</div>
+<canvas id="overviewErr"></canvas>
+</div>
+
+<div class="panel">
+<div class="panel-head">
+<div>
+<div class="panel-title">Recent anomaly events</div>
+<div class="panel-sub">Latest readings flagged by the detector</div>
+</div>
+<button class="tag" data-goto="anomalies" style="cursor:pointer">VIEW ALL →</button>
+</div>
+<div id="overviewAnoms" class="empty">No anomaly events yet.</div>
+</div>
+</div>
+</section>
+
+<section class="page" id="page-analytics">
+<div class="heading">
+<div>
+<div class="eyebrow">REAL-TIME TELEMETRY</div>
+<h1>Live Analytics</h1>
+<p class="desc">Explore model error and raw sensor readings as the stream arrives.</p>
+</div>
+<div class="live"><span class="pulse"></span>STREAMING</div>
+</div>
+
+<div class="grid2">
+<div class="panel">
+<div class="panel-head">
+<div>
+<div class="panel-title">Reconstruction error trend</div>
+<div class="panel-sub">Model error with configured threshold</div>
+</div>
+<span class="tag">TIME SERIES</span>
+</div>
+<canvas id="analyticsErr"></canvas>
+</div>
+
+<div class="panel">
+<div class="panel-head">
+<div>
+<div class="panel-title">Sensor signal</div>
+<div class="panel-sub">Raw values for selected sensor</div>
+</div>
+<select id="sensorSel"></select>
+</div>
+<canvas id="analyticsSensor"></canvas>
+</div>
+</div>
+
+<div class="grid3">
+<div class="card">
+<div class="card-top">Messages received <span class="card-icon">⇣</span></div>
+<div class="value" id="received">0</div>
+<div class="foot">MQTT messages received</div>
+</div>
+<div class="card">
+<div class="card-top">Warm-up readings <span class="card-icon">◷</span></div>
+<div class="value" id="warmup">0</div>
+<div class="foot">Awaiting complete model window</div>
+</div>
+<div class="card">
+<div class="card-top">Invalid readings <span class="card-icon">!</span></div>
+<div class="value" id="invalid">0</div>
+<div class="foot">Rejected or unscored messages</div>
+</div>
+</div>
+</section>
+
+<section class="page" id="page-features">
+<div class="heading">
+<div>
+<div class="eyebrow">MODEL INTERPRETABILITY</div>
+<h1>Feature Analysis</h1>
+<p class="desc">Review the features contributing most to the latest anomaly score.</p>
+</div>
+<span class="tag">LATEST MODEL OUTPUT</span>
+</div>
+
+<div class="panel">
+<div class="panel-head">
+<div>
+<div class="panel-title">Contributing features</div>
+<div class="panel-sub">Feature impact values returned by the detector</div>
+</div>
+</div>
+<div id="allFeatures" class="empty">Waiting for scored readings.</div>
+</div>
+
+<div class="panel">
+<div class="panel-head">
+<div>
+<div class="panel-title">Latest reading details</div>
+<div class="panel-sub">Current model decision and sensor context</div>
+</div>
+</div>
+<div id="latestDetails" class="empty">No scored reading available.</div>
+</div>
+</section>
+
+<section class="page" id="page-anomalies">
+<div class="heading">
+<div>
+<div class="eyebrow">EVENT MONITORING</div>
+<h1>Anomaly Events</h1>
+<p class="desc">A chronological view of readings flagged by the anomaly detector.</p>
+</div>
+<span class="tag">DETECTION LOG</span>
+</div>
+
+<div class="grid3">
+<div class="card">
+<div class="card-top">Total anomalies <span class="card-icon">⚑</span></div>
+<div class="value" id="anomalyCount">0</div>
+<div class="foot">Flagged scored readings</div>
+</div>
+<div class="card">
+<div class="card-top">Anomaly rate <span class="card-icon">↗</span></div>
+<div class="value" id="anomalyRate">–</div>
+<div class="foot">Of all scored readings</div>
+</div>
+<div class="card">
+<div class="card-top">Latest event <span class="card-icon">◷</span></div>
+<div class="value" id="latestEvent" style="font-size:15px">–</div>
+<div class="foot">Most recent flagged timestamp</div>
+</div>
+</div>
+
+<div class="panel" style="margin-top:15px">
+<div class="panel-head">
+<div>
+<div class="panel-title">Detected events</div>
+<div class="panel-sub">Latest events returned by the monitoring backend</div>
+</div>
+<span class="tag">LIVE DATA</span>
+</div>
+<div id="allAnoms" class="empty">No anomaly events yet.</div>
+</div>
+</section>
+
+<section class="page" id="page-assistant">
+<div class="heading">
+<div>
+<div class="eyebrow">CONVERSATIONAL MONITORING</div>
+<h1>AI Assistant</h1>
+<p class="desc">Ask questions about the current compressor state, sensor readings and detected anomalies.</p>
+</div>
+<span class="tag">ANOMECTOR INTELLIGENCE</span>
+</div>
+
+<div class="panel chatbox">
+<div class="chat-head">
+<div class="chat-mark">✦</div>
+<div>
+<div class="chat-title">ANOMECTOR ASSISTANT</div>
+<div class="chat-caption">CONNECTED TO CURRENT DASHBOARD STATE</div>
+</div>
+</div>
+<div class="messages" id="messages">
+<div class="msg bot">Hello! I'm your Anomector assistant. Ask me about the compressor status, sensor readings, or detected anomalies.</div>
+</div>
+<form class="chat-form" id="chatForm">
+<input id="chatInput" placeholder="Ask about your compressor…" autocomplete="off">
+<button type="submit">Send ↗</button>
+</form>
+</div>
+</section>
+
+<section class="page" id="page-system">
+<div class="heading">
+<div>
+<div class="eyebrow">PLATFORM DETAILS</div>
+<h1>System Information</h1>
+<p class="desc">A quick view of the active model configuration and stream connection.</p>
+</div>
+<span class="tag">SYSTEM STATUS</span>
+</div>
+
+<div class="panel">
+<div class="panel-head">
+<div>
+<div class="panel-title">Model configuration</div>
+<div class="panel-sub">Values supplied by the FastAPI state endpoint</div>
+</div>
+</div>
+<div id="systemInfo">
+<div class="empty">Waiting for backend connection.</div>
+</div>
+</div>
+
+<div class="panel">
+<div class="panel-head">
+<div>
+<div class="panel-title">Stream statistics</div>
+<div class="panel-sub">MQTT ingestion counters</div>
+</div>
+</div>
+<div id="streamInfo">
+<div class="empty">Waiting for backend connection.</div>
+</div>
+</div>
+</section>
+
+</div>
+</main>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+let latestState=null;
+
+const names={
+overview:"Overview",
+analytics:"Live Analytics",
+features:"Feature Analysis",
+anomalies:"Anomaly Events",
+assistant:"AI Assistant",
+system:"System Information"
+};
+
+function showPage(n){
+document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id==="page-"+n));
+document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===n));
+$("crumbTitle").textContent=names[n];
+if(latestState)render(latestState);
+}
+
+document.querySelectorAll(".nav button").forEach(b=>b.onclick=()=>showPage(b.dataset.page));
+document.querySelectorAll("[data-goto]").forEach(b=>b.onclick=()=>showPage(b.dataset.goto));
+
+function fmt(v){
+if(v===null||v===undefined||!Number.isFinite(Number(v)))return "–";
+v=Number(v);
+let a=Math.abs(v);
+return a>=1000?v.toFixed(0):a>=100?v.toFixed(1):a>=1?v.toFixed(2):a===0?"0":v.toPrecision(2)
+}
+
+function safe(v){
+return String(v??"").replace(/[&<>"']/g,c=>({
+"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+}[c]))
+}
+
+function chart(canvas,ys,threshold,flags,color="#C58B83"){
+if(!canvas)return;
+let r=canvas.getBoundingClientRect(),d=devicePixelRatio||1;
+canvas.width=Math.max(1,r.width*d);
+canvas.height=Math.max(1,r.height*d);
+let g=canvas.getContext("2d");
+g.setTransform(d,0,0,d,0,0);
+let W=r.width,H=r.height,L=52,R=9,T=10,B=22;
+g.clearRect(0,0,W,H);
+
+let vals=ys.filter(v=>v!=null&&Number.isFinite(+v)).map(Number);
+g.font="10px system-ui";
+g.fillStyle="#B8A3AA";
+
+if(!vals.length){
+g.fillText("No data available yet",L,H/2);
+return;
+}
+
+let lo=Math.min(...vals,threshold||Infinity);
+let hi=Math.max(...vals,threshold||-Infinity);
+if(!Number.isFinite(lo))lo=0;
+if(!Number.isFinite(hi))hi=1;
+
+let f=v=>Math.log10(Math.max(+v,1e-12));
+let a=f(lo),b=f(hi);
+if(a===b){a-=1;b+=1}
+
+let X=i=>L+i*(W-L-R)/Math.max(ys.length-1,1);
+let Y=v=>T+(1-(f(v)-a)/(b-a))*(H-T-B);
+
+g.strokeStyle="#593B49";
+g.textAlign="right";
+
+for(let k=0;k<=4;k++){
+let y=T+(1-k/4)*(H-T-B);
+g.beginPath();
+g.moveTo(L,y);
+g.lineTo(W-R,y);
+g.stroke();
+g.fillText(fmt(Math.pow(10,a+(b-a)*k/4)),L-7,y+4);
+}
+
+if(threshold>0){
+g.strokeStyle="#FF6673";
+g.setLineDash([5,4]);
+g.beginPath();
+g.moveTo(L,Y(threshold));
+g.lineTo(W-R,Y(threshold));
+g.stroke();
+g.setLineDash([]);
+}
+
+g.strokeStyle=color;
+g.lineWidth=1.8;
+g.beginPath();
+
+let pen=false;
+ys.forEach((v,i)=>{
+if(v==null||!Number.isFinite(+v)){pen=false;return}
+if(!pen){g.moveTo(X(i),Y(v));pen=true}
+else g.lineTo(X(i),Y(v));
+});
+g.stroke();
+
+if(flags){
+g.fillStyle="#FF6673";
+ys.forEach((v,i)=>{
+if(flags[i]===1&&v!=null){
+g.beginPath();
+g.arc(X(i),Y(v),3,0,Math.PI*2);
+g.fill();
+}
+});
+}
+}
+
+function featureHTML(features){
+if(!features?.length)return '<div class="empty">No feature impact data available yet.</div>';
+
+return features.map(([n,v])=>{
+let p=Math.max(0,Math.min(100,Number(v)*100||0));
+return `<div class="feature">
+<div class="name" title="${safe(n)}">${safe(n)}</div>
+<div class="bar"><div style="width:${p}%"></div></div>
+<div>${p.toFixed(0)}%</div>
+</div>`;
+}).join("");
+}
+
+function anomalyHTML(items){
+if(!items?.length)return '<div class="empty">No anomaly events detected yet.</div>';
+
+return '<table><thead><tr><th>Timestamp</th><th>Reconstruction error</th><th>Top feature</th><th>Status</th></tr></thead><tbody>'+
+items.map(a=>`<tr>
+<td>${safe(a.t)}</td>
+<td>${fmt(a.error)}</td>
+<td>${safe(a.top_feature||"–")}</td>
+<td><span class="badge bad">ANOMALY</span></td>
+</tr>`).join("")+
+'</tbody></table>';
+}
+
+function rows(el,data){
+el.innerHTML=data.map(([k,v])=>`
+<div class="info-row">
+<span>${safe(k)}</span>
+<strong>${safe(v)}</strong>
+</div>`).join("");
+}
+
+function updateVisuals(lat,stats,cfg){
+let err=lat?Number(lat.error):0;
+let thr=Number(cfg.threshold)||0;
+let ratio=thr>0?Math.min(1,err/thr):0;
+
+let arc=$("gaugeArc"),circ=299;
+arc.setAttribute("stroke-dasharray",`${circ*ratio} ${circ}`);
+arc.setAttribute("stroke",lat?.is_anomaly?"#FF6673":ratio>.75?"#E9B56F":"#54C7A0");
+
+$("gaugeValue").textContent=lat?fmt(err):"–";
+$("gaugeCaption").textContent=lat?
+(lat.is_anomaly?"Above configured threshold":`${(ratio*100).toFixed(0)}% of configured threshold`):
+"Waiting for model output";
+
+let scored=Number(stats.scored)||0;
+let an=Number(stats.anomalies)||0;
+let p=scored?Math.min(1,an/scored):0;
+let per=282.74;
+
+$("donutNormal").setAttribute("stroke-dasharray",`${per*(1-p)} ${per}`);
+$("donutAnomaly").setAttribute("stroke-dasharray",`${per*p} ${per}`);
+$("donutAnomaly").setAttribute("stroke-dashoffset",`${-per*(1-p)}`);
+$("donutPercent").textContent=scored?(p*100).toFixed(1)+"%":"–";
+
+$("quickState").innerHTML=`
+<span>Detector state</span>
+<strong>${lat?
+(lat.is_anomaly?'<span class="badge bad">ANOMALY</span>':'<span class="badge ok">NORMAL</span>'):
+"Waiting for data"}</strong>`;
+}
+
+function render(s){
+latestState=s;
+
+let cfg=s.config||{};
+let st=s.stats||{};
+let lat=s.latest||null;
+let pts=s.points||[];
+let an=s.anomalies||[];
+let sensors=cfg.sensors||[];
+
+$("topic").textContent=cfg.topic?"topic: "+cfg.topic:"MQTT topic unavailable";
+$("scored").textContent=Number(st.scored||0).toLocaleString();
+$("lastErr").textContent=lat?fmt(lat.error):"–";
+$("thr").textContent=fmt(cfg.threshold);
+$("rate").textContent=st.scored?(100*(st.anomalies||0)/st.scored).toFixed(1)+"%":"–";
+
+$("received").textContent=Number(st.received||0).toLocaleString();
+$("warmup").textContent=Number(st.warmup||0).toLocaleString();
+$("invalid").textContent=Number(st.invalid||0).toLocaleString();
+
+let b=$("status");
+let label=lat?(lat.is_anomaly?"ANOMALY":"Normal"):st.received?"Warming up":"Waiting";
+b.textContent=label;
+b.className="badge "+(lat?(lat.is_anomaly?"bad":"ok"):st.received?"warn":"");
+
+updateVisuals(lat,st,cfg);
+
+let es=pts.map(p=>p.e);
+let flags=pts.map(p=>p.a);
+
+chart($("overviewErr"),es,cfg.threshold,flags);
+chart($("analyticsErr"),es,cfg.threshold,flags);
+
+if($("sensorSel").options.length!==sensors.length){
+$("sensorSel").innerHTML="";
+sensors.forEach(n=>{
+let o=document.createElement("option");
+o.value=n;
+o.textContent=n;
+$("sensorSel").appendChild(o);
+});
+$("sensorSel").value=sensors.includes("Motor_current")?"Motor_current":(sensors[0]||"");
+}
+
+let si=sensors.indexOf($("sensorSel").value);
+chart($("analyticsSensor"),pts.map(p=>p.v&&si>=0?p.v[si]:null),null,null,"#A65D72");
+
+$("overviewFeatures").innerHTML=featureHTML(lat?.top_features);
+$("allFeatures").innerHTML=featureHTML(lat?.top_features);
+
+$("overviewAnoms").innerHTML=anomalyHTML(an.slice(0,4));
+$("allAnoms").innerHTML=anomalyHTML(an);
+
+$("anomalyCount").textContent=Number(st.anomalies||0).toLocaleString();
+$("anomalyRate").textContent=st.scored?(100*(st.anomalies||0)/st.scored).toFixed(1)+"%":"–";
+$("latestEvent").textContent=an.length?String(an[0].t).slice(-8):"–";
+
+if(lat){
+let sr=Object.entries(lat.sensors||{});
+
+$("latestDetails").innerHTML=`
+<div class="info-row"><span>Timestamp</span><strong>${safe(lat.timestamp)}</strong></div>
+<div class="info-row"><span>Reconstruction error</span><strong>${fmt(lat.error)}</strong></div>
+<div class="info-row"><span>Decision</span><strong>${lat.is_anomaly?'<span class="badge bad">ANOMALY</span>':'<span class="badge ok">NORMAL</span>'}</strong></div>`+
+sr.map(([k,v])=>`
+<div class="info-row"><span>${safe(k)}</span><strong>${fmt(v)}</strong></div>`).join("");
+}
+
+rows($("systemInfo"),[
+["Model threshold",fmt(cfg.threshold)],
+["Rolling window",cfg.window??"–"],
+["Configured sensors",sensors.join(", ")||"–"],
+["MQTT topic",cfg.topic||"–"],
+["State endpoint","/api/state"],
+["Chat endpoint","/api/chat"]
+]);
+
+rows($("streamInfo"),[
+["Messages received",st.received??0],
+["Successfully scored",st.scored??0],
+["Warm-up readings",st.warmup??0],
+["Anomalies",st.anomalies??0],
+["Invalid readings",st.invalid??0],
+["Stream ended",st.ended?"Yes":"No"]
+]);
+}
+
+async function poll(){
+try{
+let r=await fetch("/api/state",{cache:"no-store"});
+if(!r.ok)throw Error();
+render(await r.json());
+}catch(e){
+$("status").textContent="Server offline";
+$("status").className="badge bad";
+}
+}
+
+$("sensorSel").addEventListener("change",()=>latestState&&render(latestState));
+window.addEventListener("resize",()=>latestState&&render(latestState));
+
+poll();
+setInterval(poll,1000);
+
+function message(t,w){
+let d=document.createElement("div");
+d.className="msg "+w;
+d.textContent=t;
+$("messages").appendChild(d);
+$("messages").scrollTop=$("messages").scrollHeight;
+}
+
+$("chatForm").addEventListener("submit",async e=>{
+e.preventDefault();
+let messageText=$("chatInput").value.trim();
+if(!messageText)return;
+
+$("chatInput").value="";
+message(messageText,"me");
+
+try{
+let r=await fetch("/api/chat",{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({message:messageText})
+});
+if(!r.ok)throw Error();
+let d=await r.json();
+message(d.reply||"No reply returned.","bot");
+}catch(e){
+message("Could not reach the chatbot service. Check that FastAPI is running.","bot");
+}
+});
+</script>
+</body>
+</html>
