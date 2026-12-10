@@ -1,0 +1,7 @@
+*.csv
+*.parquet
+*.ipynb
+__pycache__/
+*.pyc
+.venv/
+artifacts/model.pt

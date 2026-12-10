@@ -8,9 +8,14 @@ from fastapi import FastAPI
 from fastapi.responses import FileResponse
 from pydantic import BaseModel
 
-from dashboard import DashboardState
-from detector import AnomalyDetector
-from chatbot import answer_from_state
+try:
+    from .dashboard import DashboardState
+    from .detector import AnomalyDetector
+    from .chatbot import answer_from_state
+except ImportError:
+    from dashboard import DashboardState
+    from detector import AnomalyDetector
+    from chatbot import answer_from_state
 
 
 

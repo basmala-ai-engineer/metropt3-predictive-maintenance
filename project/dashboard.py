@@ -30,8 +30,12 @@ from datetime import datetime
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
-from detector import AnomalyDetector
-from chatbot import answer_from_state
+try:
+    from .detector import AnomalyDetector
+    from .chatbot import answer_from_state
+except ImportError:
+    from detector import AnomalyDetector
+    from chatbot import answer_from_state
 
 HERE = Path(__file__).resolve().parent
 
